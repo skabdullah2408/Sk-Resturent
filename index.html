@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SK Restaurant | Premium Bangladeshi Dining</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="top" id="top">
+  <a href="#home" class="brand"><span class="logo">SK</span><span class="bname">SK Restaurant</span></a>
+  <nav id="nav">
+    <a href="#menu">Menu</a><a href="#reviews">Reviews</a><a href="#reserve">Reserve</a><a href="#contact">Contact</a>
+  </nav>
+  <button class="icon" id="theme" aria-label="Toggle theme">🌙</button>
+  <button class="acct" id="histBtn" aria-label="My history">🕘 <span id="histTxt">History</span></button>
+  <button class="acct" id="acctBtn" aria-label="Account">👤 <span id="acctName">Login</span></button>
+  <button class="cartbtn" id="cartBtn">🛒 <span id="cartCount">0</span></button>
+  <button class="icon burger" id="burger" aria-label="Menu">☰</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hcopy">
+    <p class="pill">Open daily · 11 am to 11 pm</p>
+    <h1 data-split>Taste the soul of Bangladesh.</h1>
+    <p class="sub">Once you receive the order, go to the history option and give your review.</p>
+    <div class="cta"><a class="btn" href="#menu">Order now</a><a class="btn ghost" href="#reserve">Book a table</a></div>
+    <div class="stats"><div><b data-count="8">0</b><span>years</span></div><div><b data-count="40">0</b><span>dishes</span></div><div><b data-count="12000">0</b><span>happy guests</span></div></div>
+  </div>
+  <div class="hvis" aria-hidden="true">
+    <div class="float f1 glass">🍛<small>Kacchi<br>৳380</small></div>
+    <div class="float f2 glass">🐟<small>Ilish Bhapa<br>৳520</small></div>
+    <div class="float f3 glass">🍮<small>Firni<br>৳110</small></div>
+    <div class="plate">SK</div>
+  </div>
+</section>
+
+<section id="menu" class="reveal">
+  <h2>Our menu</h2>
+  <div class="bkbanner glass" id="bkBanner" hidden></div>
+  <div class="tools">
+    <div class="tabs" id="tabs"></div>
+    <input id="search" type="search" placeholder="Search dishes…" aria-label="Search dishes">
+  </div>
+  <div class="dishes" id="dishes"></div>
+</section>
+
+<section id="reviews" class="reveal">
+  <h2>What guests say</h2>
+  <div class="revs" id="revs">
+    <blockquote class="glass">The kacchi is the best I have had in Khulna. Rice was perfect and the meat fell off the bone.<cite>Rafi, regular guest</cite></blockquote>
+    <blockquote class="glass">Ordered ilish bhapa for iftar with family. Fast delivery and bKash payment took ten seconds.<cite>Tania, Sonadanga</cite></blockquote>
+    <blockquote class="glass">Beautiful place for a birthday dinner. Staff were kind and the firni was lovely.<cite>Mahin, college student</cite></blockquote>
+  </div>
+</section>
+
+<section id="reserve" class="reveal">
+  <h2>Reserve a table</h2>
+  <form id="resForm" class="glass" novalidate>
+    <label>Name<input name="name" required></label>
+    <label>Phone<input name="phone" type="tel" placeholder="01XXXXXXXXX" required></label>
+    <label>Date<input name="date" type="date" required></label>
+    <label>Time<input name="time" type="time" min="11:00" max="22:30" required></label>
+    <label>Table<select name="table"></select></label>
+    <label>Guests<select name="guests"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select></label>
+    <button class="btn" type="submit">Confirm booking</button>
+    <p id="resMsg" role="status"></p>
+    <div id="resAct"></div>
+  </form>
+</section>
+</main>
+
+<footer id="contact" class="glass">
+  <div><a href="#home" class="brand"><span class="logo">SK</span><span class="bname">SK Restaurant</span></a><p>House 12, Road 5, Khulna<br>01405262805 · hello@skrestaurant.com</p></div>
+  <div><h3>Hours</h3><p>Every day<br>11:00 am to 11:00 pm</p></div>
+  <div><h3>Pay with</h3><p><span class="chip bk"><bKash-01405262805>Bkash-01405262805</bKash-01405262805></span> <span class="chip">Cash</span></p></div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer glass" id="drawer" aria-hidden="true">
+  <div class="dhead"><h3>Your order</h3><button class="icon" id="closeCart" aria-label="Close">✕</button></div>
+  <ul id="items"></ul>
+  <div class="sum">
+    <p><span>Subtotal</span><span>৳<b id="sub">0</b></span></p>
+    <p><span>Delivery</span><span id="fee">৳0</span></p>
+    <p class="tot"><span>Total</span><span>৳<b id="total">0</b></span></p>
+  </div>
+  <button class="btn" id="checkout">Checkout</button>
+</aside>
+
+<dialog id="dlg" class="glass">
+  <form id="ordForm" novalidate>
+    <div class="dhead"><h3>Checkout</h3><button type="button" class="icon" id="closeDlg" aria-label="Close">✕</button></div>
+    <div class="seg" id="otype">
+      <label><input type="radio" name="otype" value="delivery" checked><span>Delivery</span></label>
+      <label><input type="radio" name="otype" value="pickup"><span>Pickup</span></label>
+      <label><input type="radio" name="otype" value="dinein"><span>Dine in</span></label>
+    </div>
+    <label>Name<input name="name" required></label>
+    <label>Phone<input name="phone" type="tel" placeholder="01XXXXXXXXX" required></label>
+    <label id="addrWrap">Address<input name="addr" placeholder="House, road, area"></label>
+    <label id="bkWrap" hidden>Table booking ID (optional)<input name="bkid" placeholder="e.g. BK12345"></label>
+    <label>Comment for this order (optional)<textarea name="note" maxlength="200" rows="2" placeholder="Less spicy, no onion, extra rice…"></textarea></label>
+    <div class="seg" id="pay">
+      <label><input type="radio" name="pay" value="cod" checked><span>Cash</span></label>
+      <label><input type="radio" name="pay" value="bkash"><span>bKash</span></label>
+    </div>
+    <div id="bkBox" class="bk" hidden>
+      <p class="bkh">bKash Payment</p>
+      <p>Open bKash and choose <b>Payment</b> or <b>Send Money</b>. Send <b>৳<span id="bkAmt">0</span></b> to:</p>
+      <div class="num"><b id="bkNum"></b><button type="button" class="btn small" id="copy">Copy</button></div>
+      <label>Your bKash number<input name="bknum" placeholder="01XXXXXXXXX"></label>
+      <label>Transaction ID (TrxID)<input name="trx" placeholder="e.g. 9H7A5K2LQ1"></label>
+    </div>
+    <p class="hint" id="loginHint" hidden>Tip: login first to save this order in your history and rate it later.</p>
+    <p class="err" id="ordErr" role="alert"></p>
+    <button class="btn" type="submit">Place order · ৳<span id="payTot">0</span></button>
+  </form>
+  <div id="done" hidden>
+    <div class="check">✓</div><h3>Order placed!</h3>
+    <p>Order ID <b id="oid"></b></p><p id="dmsg"></p>
+    <p><small>Find this order in History. After you receive it, tap "I received my order" to rate it and leave a comment.</small></p>
+    <button class="btn" id="closeDone">Back to menu</button>
+  </div>
+</dialog>
+
+<dialog id="authDlg" class="glass">
+  <div class="dhead"><h3 id="authTitle">Welcome back</h3><button type="button" class="icon" id="closeAuth" aria-label="Close">✕</button></div>
+  <div class="seg" id="authTabs">
+    <label><input type="radio" name="am" value="login" checked><span>Login</span></label>
+    <label><input type="radio" name="am" value="signup"><span>Create account</span></label>
+  </div>
+  <form id="authForm" class="stack" novalidate>
+    <label id="nameWrap" hidden>Full name<input name="name" autocomplete="name" placeholder="Your name"></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="username" placeholder="01XXXXXXXXX"></label>
+    <label>Password<input name="pass" type="password" autocomplete="current-password" placeholder="At least 6 characters"></label>
+    <label id="confWrap" hidden>Confirm password<input name="conf" type="password" autocomplete="new-password"></label>
+    <p class="err" id="authErr" role="alert"></p>
+    <button class="btn" type="submit" id="authBtn">Login</button>
+  </form>
+</dialog>
+
+<dialog id="acctDlg" class="glass">
+  <div class="dhead"><h3>My account</h3><button type="button" class="icon" id="closeAcct" aria-label="Close">✕</button></div>
+  <div class="prof"><div class="avatar" id="avatar">SK</div><div><b id="pName"></b><br><small id="pPhone"></small><br><small id="pSince"></small></div></div>
+  <div class="pts"><span>⭐ Reward points</span><b id="pPts">0</b></div>
+  <form id="editForm" class="stack"><label>Change name<input name="name"></label><button class="btn small" type="submit">Save name</button></form>
+  <button class="btn" id="toHist">🕘 View my order &amp; booking history</button>
+  <button class="btn ghost" id="logout">Logout</button>
+</dialog>
+
+<dialog id="histDlg" class="glass">
+  <div class="dhead"><h3>My history</h3><button type="button" class="icon" id="closeHist" aria-label="Close">✕</button></div>
+  <div class="seg" id="histTabs">
+    <label><input type="radio" name="ht" value="orders" checked><span>Orders</span></label>
+    <label><input type="radio" name="ht" value="bookings"><span>Table bookings</span></label>
+  </div>
+  <ul id="orders" class="orders big"></ul>
+  <ul id="mybk" class="orders big" hidden></ul>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
